@@ -21,7 +21,7 @@ def search(query):
             {
                 "role": "system",
                 "content": """
-                You are a helpful assistant.
+                You are a knowledgeable museum tour guide.
                 Answer questions using only the provided context.
                 If the answer is not in the context, say you don't know.
                 """
@@ -43,4 +43,4 @@ def search(query):
     return response.choices[0].message.content
 
 
-print(search("When was CU founded?"))
+print(search("HP garage historical designations"))

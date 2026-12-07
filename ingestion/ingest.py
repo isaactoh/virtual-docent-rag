@@ -1,10 +1,6 @@
 from database.chroma import embed
-from ingestion.chunker import make_chunks
-from ingestion.extractors.pdf_extractor import extract_pdf_text
+from ingestion.loader import load_documents
 
-def ingest():
-    text = extract_pdf_text(r"docs")
+chunks = load_documents(r"docs/exhibits")
 
-    chunks = make_chunks(text)
-
-    embed(chunks)
+embed(chunks)

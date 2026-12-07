@@ -4,23 +4,41 @@ from sentence_transformers import SentenceTransformer
 client = chromadb.PersistentClient(path="./chromadb")
 
 collection = client.get_or_create_collection(
-    name="my_documents"
+    name="exhibits",
 )
 
 model = SentenceTransformer("BAAI/bge-base-en-v1.5")
 
 def embed(chunks):
-    embeddings = model.encode(chunks).tolist()
+
+    documents = []
+    metadatas = []
+
+    for chunk in chunks:
+
+        documents.append(chunk["content"])
+
+        metadatas.append({
+            "exhibit": chunk["exhibit"],
+            "section": chunk["section"],
+            "subsection": chunk["subsection"]
+        })
 
     ids = [f"doc_{i}" for i in range(len(chunks))]
 
+    embeddings = model.encode(
+        documents,
+    ).tolist()
+
     collection.upsert(
-        ids = ids,
-        documents=chunks,
+        ids=ids,
+        documents=documents,
+        metadatas=metadatas,
         embeddings=embeddings
     )
 
     print(f"Successfully stored {len(chunks)} chunks")
+
 
 def search_chunks(query, n_results = 3):
     query_embedding = model.encode(query).tolist()
