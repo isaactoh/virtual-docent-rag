@@ -1,10 +1,17 @@
+import uvicorn
+import os
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from pydantic import BaseModel
 from search.search import search
 from database.chroma import get_exhibits
-import uvicorn
 
 app = FastAPI()
+
+load_dotenv()
+host = os.getenv("HOST")
+port = int(os.getenv("PORT"))
 
 class ExhibitResponse(BaseModel):
     exhibits: list[str]
@@ -38,4 +45,4 @@ def search_endpoint(request: SearchRequest):
     }
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="127.0.0.1", port=8000)
+    uvicorn.run("main:app", host=host, port=port)
