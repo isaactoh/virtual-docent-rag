@@ -40,12 +40,25 @@ def embed(chunks):
     print(f"Successfully stored {len(chunks)} chunks")
 
 
-def search_chunks(query, n_results = 3):
+def search_chunks(exhibit, query, n_results = 3):
     query_embedding = model.encode(query).tolist()
 
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=n_results
+        n_results=n_results,
+        where={"exhibit": exhibit}
     )
 
     return results["documents"][0]
+
+def get_exhibits():
+    results = collection.get(
+        include=["metadatas"]
+    )
+
+    exhibits = set()
+
+    for metadata in results["metadatas"]:
+        exhibits.add(metadata["exhibit"])
+
+    return sorted(exhibits)

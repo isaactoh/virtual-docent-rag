@@ -3,7 +3,7 @@ import re
 def chunk_md(file_path):
     content = file_path.read_text(encoding="utf-8")
 
-    exhibit = file_path.stem
+    exhibit = None
     section = None
     subsection = None
 
@@ -40,7 +40,6 @@ def chunk_md(file_path):
             subsection = None
 
         elif re.match(r"^#\s+", line):
-            save_chunk()
             exhibit = line[2:].strip()
             section = None
             subsection = None

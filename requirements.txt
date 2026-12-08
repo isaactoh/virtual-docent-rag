@@ -1,9 +1,5 @@
-# pdf extraction
-langchain_community
-pypdf
-
-# chunking
-langchain_text_splitters
+#env
+python-dotenv
 
 #embedding
 chromadb
@@ -11,3 +7,11 @@ sentence_transformers
 
 #inference
 openai
+
+# API
+fastapi
+pydantic
+uvicorn
+
+#interface
+streamlit

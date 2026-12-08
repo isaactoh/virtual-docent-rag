@@ -1,15 +1,20 @@
+from dotenv import load_dotenv
 from openai import OpenAI
+import os
+
 from database.chroma import search_chunks
 
+load_dotenv()
+
 client = OpenAI(
-    base_url="http://localhost:9931/",
-    api_key="no-key-required"
+    base_url=os.getenv("OPENAPI_URL"),
+    api_key=os.getenv("OPENAPI_KEY")
 )
 
 
-def search(query):
+def search(exhibit, query):
     # 1. Retrieve relevant chunks
-    relevant_chunks = search_chunks(query)
+    relevant_chunks = search_chunks(exhibit, query)
 
     # 2. Build context
     context = "\n\n".join(str(chunk) for chunk in relevant_chunks)
@@ -41,6 +46,3 @@ def search(query):
     )
 
     return response.choices[0].message.content
-
-
-print(search("HP garage historical designations"))
